@@ -5,8 +5,6 @@
 .money-input:focus-within { outline: 2px solid #8eac7e; }
 .money-input input { width: 100%; min-width: 0; padding: 10px 0; border: 0; color: var(--ink); background: white; outline: none; }
 .field-hint { font-size: 12px; line-height: 1.65; color: var(--muted); margin-top: 5px; }
-.budget-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--pale); padding: 12px; border-radius: 9px; font-size: 13px; color: var(--green); }
-.budget-summary output { font-size: 19px; font-weight: 750; }
 #strategy-note:empty { display: none; }
 .view-options { display: flex; gap: 5px; }
 .view-options button, .response-options button, .close-sim { background: white; border: 1px solid var(--line); border-radius: 7px; font-size: 13px; padding: 7px 12px; color: var(--green); }

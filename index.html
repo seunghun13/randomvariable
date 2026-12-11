@@ -12,10 +12,12 @@
   <script defer src="./budget-data.js"></script>
   <script defer src="./strategy-data.js"></script>
   <script defer src="./reaction-data.js"></script>
+  <script defer src="./rq1-budget.js"></script>
+  <script defer src="./reaction-budgets.js"></script>
   <script defer src="./figures.js"></script>
   <script defer src="./content.js"></script>
   <script defer src="./app.js"></script>
-  <script defer src="./workbench.js"></script>
+  <script defer src="./workbench.js?v=direct-budget"></script>
 </head>
 <body>
   <a class="skip" href="#browse">분석 결과로 바로가기</a>
@@ -39,13 +41,9 @@
           <label class="field-label price-label" for="listing">게시가격 · 미국 달러</label>
           <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="listing" name="listing" min="20" max="500" step=".01" value="80" required aria-describedby="listing-help"></div>
           <p id="listing-help" class="field-hint">분석 범위 $20–$500</p>
-          <fieldset class="budget-field"><legend>구매 예산 · 게시가 대비</legend><div class="segmented">
-            <label><input type="radio" name="limit" value="50"><span>50%</span></label>
-            <label><input type="radio" name="limit" value="60"><span>60%</span></label>
-            <label><input type="radio" name="limit" value="70" checked><span>70%</span></label>
-            <label><input type="radio" name="limit" value="80"><span>80%</span></label>
-          </div></fieldset>
-          <p class="budget-summary">쓸 수 있는 금액 <output id="budget-amount">$56</output></p>
+          <label class="field-label price-label" for="budget-input">내 구매 예산 · 미국 달러</label>
+          <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="budget-input" name="budget" min=".01" step=".01" placeholder="예: 53.00" required aria-describedby="budget-ratio"></div>
+          <p class="field-hint" id="budget-ratio">이 물건에 쓸 수 있는 최대 금액을 입력하세요.</p>
           <button class="primary" type="submit">내 협상 전략 보기</button>
           <p id="strategy-note" class="panel-note" role="status"></p>
         </form>
