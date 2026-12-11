@@ -8,10 +8,14 @@
   <title>중고거래 협상 · 확률과 랜덤변수 5조</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./workbench.css">
   <script defer src="./budget-data.js"></script>
+  <script defer src="./strategy-data.js"></script>
+  <script defer src="./reaction-data.js"></script>
   <script defer src="./figures.js"></script>
   <script defer src="./content.js"></script>
   <script defer src="./app.js"></script>
+  <script defer src="./workbench.js"></script>
 </head>
 <body>
   <a class="skip" href="#browse">분석 결과로 바로가기</a>
@@ -23,30 +27,50 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">확률과 랜덤변수 &nbsp; / &nbsp; 5조</p>
       <h1 id="page-title">얼마를 제안하고,<br class="mobile-break"> 언제 다시 판단할까?</h1>
-      <p class="intro-copy">eBay 중고거래 협상 318만 건에서 첫 제안, 무응답, 역제안이 알려주는 단서를 살펴봤어요.</p>
+      <p class="intro-copy">내 매물의 게시가를 넣고, eBay 협상 318만 건에서 찾은 첫 제안과 다음 행동을 비교해 보세요.</p>
     </section>
     <div class="workspace">
       <aside class="query-panel" aria-labelledby="demo-title">
-        <div class="panel-heading"><span class="rq-chip">RQ1</span><h2 id="demo-title">내 예산으로 비교하기</h2></div>
-        <p class="panel-copy">패션 매물에서 어떤 첫 제안이 예산 안의 구매로 가장 자주 이어졌을까요?</p>
-        <label class="field-label" for="price-band">매물의 게시가격</label>
-        <select id="price-band"><option value="all">50달러 이상~200달러 미만</option><option value="lower">50달러 이상~100달러 미만</option><option value="higher">100달러 이상~200달러 미만</option></select>
-        <fieldset class="budget-field"><legend>내 예산 · 게시가 대비</legend><div class="segmented">
-          <label><input type="radio" name="budget" value="50"><span>50%</span></label>
-          <label><input type="radio" name="budget" value="70" checked><span>70%</span></label>
-        </div></fieldset>
-        <div class="readout" aria-live="polite" aria-atomic="true"><span class="readout-label">가장 높은 예산 내 구매율</span><strong id="demo-rate">30.3%</strong><span id="demo-interval">첫 제안이 게시가의 50~60%일 때</span></div>
-        <button class="primary" id="compare">세 제안 구간 비교하기</button>
-        <p class="panel-note">같은 조건에서 실제로 관측한 구매율이에요.</p>
+        <div class="panel-heading"><img width="25" height="25" alt="" src="./mark.svg"><h2 id="demo-title">내 매물로 협상하기</h2></div>
+        <p class="panel-copy">어떤 물건을 사려고 하나요? 비슷한 매물의 거래 기록에서 첫 제안 금액을 찾아드려요.</p>
+        <form id="strategy-form">
+          <label class="field-label" for="category">상품 카테고리</label>
+          <select id="category" name="category"><option value="fashion">패션</option><option value="electronics">전자제품</option><option value="hobby_sports">취미·스포츠</option><option value="books">도서</option></select>
+          <label class="field-label price-label" for="listing">게시가격 · 미국 달러</label>
+          <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="listing" name="listing" min="20" max="500" step=".01" value="80" required aria-describedby="listing-help"></div>
+          <p id="listing-help" class="field-hint">분석 범위 $20–$500</p>
+          <fieldset class="budget-field"><legend>구매 예산 · 게시가 대비</legend><div class="segmented">
+            <label><input type="radio" name="limit" value="50"><span>50%</span></label>
+            <label><input type="radio" name="limit" value="60"><span>60%</span></label>
+            <label><input type="radio" name="limit" value="70" checked><span>70%</span></label>
+            <label><input type="radio" name="limit" value="80"><span>80%</span></label>
+          </div></fieldset>
+          <p class="budget-summary">쓸 수 있는 금액 <output id="budget-amount">$56</output></p>
+          <button class="primary" type="submit">내 협상 전략 보기</button>
+          <p id="strategy-note" class="panel-note" role="status"></p>
+        </form>
       </aside>
+      <div class="right-column">
+      <section id="strategy-output" aria-labelledby="strategy-title" hidden tabindex="-1">
+        <div class="sim-heading"><div><p class="section-label" id="strategy-context"></p><h2 id="strategy-title">내 매물의 협상 전략</h2></div><button class="close-sim" type="button" aria-label="협상 결과 접기" id="collapse-sim">접기</button></div>
+        <div id="recommendation"></div>
+        <section class="next-step" aria-labelledby="reply-title"><h3 id="reply-title">판매자는 어떻게 반응했나요?</h3>
+          <div class="response-options" role="group" aria-label="판매자 반응">
+            <button type="button" data-response="wait" aria-pressed="true">아직 답이 없어요</button><button type="button" data-response="counter" aria-pressed="false">다른 가격을 불렀어요</button>
+            <button type="button" data-response="accepted" aria-pressed="false">수락했어요</button><button type="button" data-response="declined" aria-pressed="false">거절했어요</button>
+          </div>
+          <div id="response-controls"></div><div id="response-advice" aria-live="polite"></div>
+        </section>
+      </section>
       <section class="results" id="browse" aria-labelledby="gallery-title">
         <div class="result-heading"><div><p class="section-label">프로젝트의 과정과 결과</p><h2 id="gallery-title">분석 둘러보기 <span id="card-count">6</span></h2></div><button class="saved-toggle" id="saved-filter" aria-pressed="false"><span aria-hidden="true" class="bookmark"></span>저장한 카드 <span id="saved-count">0</span></button></div>
         <div class="category-field"><label for="topic">연구 주제</label><select id="topic"><option value="all">전체 보기</option><option value="RQ1">RQ1 · 첫 제안과 예산</option><option value="RQ2">RQ2 · 무응답과 구매확률</option><option value="RQ3">RQ3 · 역제안과 다음 행동</option><option value="project">자료와 분석 과정</option></select></div>
-        <div class="toolbar"><p>카드를 열어 그래프와 분석 과정을 확인하세요.</p></div>
+        <div class="toolbar view-options" role="group" aria-label="결과 보기 방식"><button id="view-cards" aria-pressed="true">분석 카드</button><button id="view-graphs" aria-pressed="false">연구 그래프</button></div>
         <div class="card-grid" id="card-grid"></div>
+        <div id="graph-gallery" hidden></div>
         <p class="empty" id="empty" hidden>이 조건에 저장한 카드가 없어요. 카드 위의 책갈피를 누르면 여기에 모여요.</p>
         <noscript>분석 카드와 조건 비교를 열려면 브라우저의 JavaScript를 켜 주세요. 자료 출처는 <a href="https://www.nber.org/research/data/best-offer-sequential-bargaining">NBER eBay Best Offer</a>입니다.</noscript>
-      </section>
+      </section></div>
     </div>
     <footer class="footer"><strong>중고거래 협상<span class="dot">.</span></strong><p>김한성 · 임성민 · 정승훈</p><a href="https://www.nber.org/research/data/best-offer-sequential-bargaining" target="_blank" rel="noopener">NBER 원자료</a></footer>
   </main>

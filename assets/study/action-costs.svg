@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="title description" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif" fill="#243c2c">
+  <title id="title">판매자의 역제안 구간별 세 행동의 기대비용</title>
+  <desc id="description">방문과 재제안 비용을 게시가의 2%로 둔 시나리오. 색칠한 칸은 세 행동 중 가장 낮은 기대비용이다. 대체 비용 86.7%일 때는 수락·수락·이동, 78.3%일 때는 재제안·이동·이동이었다.</desc>
+  <rect x="0" y="0" width="360" height="300" rx="7" fill="#f7f9f5" />
+  <text x="13" y="22" font-size="15" fill="#35634c" text-anchor="start" font-weight="700">다른 매물에서 살 기대비용 86.7%</text>
+  <text x="14" y="46" font-size="14" fill="#506559" text-anchor="start" font-weight="400">역제안</text>
+  <text x="129.5" y="46" font-size="14" fill="#506559" text-anchor="middle" font-weight="400">수락</text>
+  <text x="216.5" y="46" font-size="14" fill="#506559" text-anchor="middle" font-weight="400">재제안</text>
+  <text x="303.5" y="46" font-size="14" fill="#506559" text-anchor="middle" font-weight="400">이동</text>
+  <text x="14" y="70" font-size="14.4" fill="#243c2c" text-anchor="start" font-weight="400">75~80%</text>
+  <rect x="87" y="52" width="84" height="25" rx="3" fill="#35634c" />
+  <text x="129.5" y="70" font-size="15.5" fill="white" text-anchor="middle" font-weight="700">76.9%</text>
+  <rect x="174" y="52" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="216.5" y="70" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">80.8%</text>
+  <rect x="261" y="52" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="303.5" y="70" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">86.7%</text>
+  <text x="14" y="98" font-size="14.4" fill="#243c2c" text-anchor="start" font-weight="400">80~90%</text>
+  <rect x="87" y="80" width="84" height="25" rx="3" fill="#35634c" />
+  <text x="129.5" y="98" font-size="15.5" fill="white" text-anchor="middle" font-weight="700">84.6%</text>
+  <rect x="174" y="80" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="216.5" y="98" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">85.3%</text>
+  <rect x="261" y="80" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="303.5" y="98" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">86.7%</text>
+  <text x="14" y="126" font-size="14.4" fill="#243c2c" text-anchor="start" font-weight="400">90~95%</text>
+  <rect x="87" y="108" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="129.5" y="126" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">92.3%</text>
+  <rect x="174" y="108" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="216.5" y="126" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">88.2%</text>
+  <rect x="261" y="108" width="84" height="25" rx="3" fill="#35634c" />
+  <text x="303.5" y="126" font-size="15.5" fill="white" text-anchor="middle" font-weight="700">86.7%</text>
+  <text x="13" y="166" font-size="15" fill="#35634c" text-anchor="start" font-weight="700">다른 매물에서 살 기대비용 78.3%</text>
+  <text x="14" y="190" font-size="14" fill="#506559" text-anchor="start" font-weight="400">역제안</text>
+  <text x="129.5" y="190" font-size="14" fill="#506559" text-anchor="middle" font-weight="400">수락</text>
+  <text x="216.5" y="190" font-size="14" fill="#506559" text-anchor="middle" font-weight="400">재제안</text>
+  <text x="303.5" y="190" font-size="14" fill="#506559" text-anchor="middle" font-weight="400">이동</text>
+  <text x="14" y="214" font-size="14.4" fill="#243c2c" text-anchor="start" font-weight="400">75~80%</text>
+  <rect x="87" y="196" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="129.5" y="214" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">76.9%</text>
+  <rect x="174" y="196" width="84" height="25" rx="3" fill="#35634c" />
+  <text x="216.5" y="214" font-size="15.5" fill="white" text-anchor="middle" font-weight="700">76.1%</text>
+  <rect x="261" y="196" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="303.5" y="214" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">78.3%</text>
+  <text x="14" y="242" font-size="14.4" fill="#243c2c" text-anchor="start" font-weight="400">80~90%</text>
+  <rect x="87" y="224" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="129.5" y="242" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">84.6%</text>
+  <rect x="174" y="224" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="216.5" y="242" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">78.6%</text>
+  <rect x="261" y="224" width="84" height="25" rx="3" fill="#35634c" />
+  <text x="303.5" y="242" font-size="15.5" fill="white" text-anchor="middle" font-weight="700">78.3%</text>
+  <text x="14" y="270" font-size="14.4" fill="#243c2c" text-anchor="start" font-weight="400">90~95%</text>
+  <rect x="87" y="252" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="129.5" y="270" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">92.3%</text>
+  <rect x="174" y="252" width="84" height="25" rx="3" fill="#e7ede4" />
+  <text x="216.5" y="270" font-size="15.5" fill="#243c2c" text-anchor="middle" font-weight="400">80.0%</text>
+  <rect x="261" y="252" width="84" height="25" rx="3" fill="#35634c" />
+  <text x="303.5" y="270" font-size="15.5" fill="white" text-anchor="middle" font-weight="700">78.3%</text>
+</svg>

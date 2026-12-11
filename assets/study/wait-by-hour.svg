@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 259" role="img" aria-labelledby="title description" font-family="Pretendard, Noto Sans KR, Malgun Gothic, sans-serif" fill="#243c2c">
+  <title id="title">무응답 시간별 최종 구매율과 베이즈 예측</title>
+  <desc id="description">1·6·12·24시간 대기 표본은 각각 27,817건, 16,870건, 11,603건, 7,057건. 실제 최종 구매율은 27.5%, 24.5%, 21.0%, 14.3%였고 평균 예측은 28.6%, 25.5%, 21.3%, 14.6%였다.</desc>
+  <rect x="0" y="0" width="360" height="259" rx="7" fill="#f7f9f5" />
+  <line x1="14" y1="22" x2="38" y2="22" stroke="#35634c" stroke-width="2.6" />
+  <circle cx="26" cy="22" r="3.7" fill="#35634c" />
+  <text x="45" y="27" font-size="15" fill="#243c2c" text-anchor="start" font-weight="400">실제 구매율</text>
+  <line x1="160" y1="22" x2="184" y2="22" stroke="#994c2e" stroke-width="2.2" stroke-dasharray="5 3" />
+  <path d="M172 17.5l4.5 4.5-4.5 4.5-4.5-4.5z" fill="white" stroke="#994c2e" stroke-width="1.6" />
+  <text x="192" y="27" font-size="15" fill="#243c2c" text-anchor="start" font-weight="400">베이즈 예측</text>
+  <line x1="44" y1="168.0" x2="330" y2="168.0" stroke="#d5dfd3" stroke-width="1" />
+  <text x="40" y="172.0" font-size="13.5" fill="#506559" text-anchor="end" font-weight="400">10%</text>
+  <line x1="44" y1="112.0" x2="330" y2="112.0" stroke="#d5dfd3" stroke-width="1" />
+  <text x="40" y="116.0" font-size="13.5" fill="#506559" text-anchor="end" font-weight="400">20%</text>
+  <line x1="44" y1="56.0" x2="330" y2="56.0" stroke="#d5dfd3" stroke-width="1" />
+  <text x="40" y="60.0" font-size="13.5" fill="#506559" text-anchor="end" font-weight="400">30%</text>
+  <polyline points="47.00,69.75 107.00,86.94 179.00,106.24 323.00,143.77" fill="none" stroke="#35634c" stroke-width="2.4" />
+  <circle cx="47.0" cy="69.75" r="3.6" fill="#35634c" />
+  <circle cx="107.0" cy="86.94" r="3.6" fill="#35634c" />
+  <circle cx="179.0" cy="106.24" r="3.6" fill="#35634c" />
+  <circle cx="323.0" cy="143.77" r="3.6" fill="#35634c" />
+  <polyline points="47.00,63.91 107.00,81.47 179.00,104.52 323.00,142.13" fill="none" stroke="#994c2e" stroke-width="2.4" stroke-dasharray="5 3" />
+  <path d="M47.00 59.41l4.5 4.5-4.5 4.5-4.5-4.5z" fill="white" stroke="#994c2e" stroke-width="1.7" />
+  <path d="M107.00 76.97l4.5 4.5-4.5 4.5-4.5-4.5z" fill="white" stroke="#994c2e" stroke-width="1.7" />
+  <path d="M179.00 100.02l4.5 4.5-4.5 4.5-4.5-4.5z" fill="white" stroke="#994c2e" stroke-width="1.7" />
+  <path d="M323.00 137.63l4.5 4.5-4.5 4.5-4.5-4.5z" fill="white" stroke="#994c2e" stroke-width="1.7" />
+  <text x="47.0" y="194" font-size="14.5" fill="#243c2c" text-anchor="middle" font-weight="600">1시간</text>
+  <text x="47.0" y="214" font-size="13" fill="#506559" text-anchor="middle" font-weight="400">27,817건</text>
+  <text x="107.0" y="194" font-size="14.5" fill="#243c2c" text-anchor="middle" font-weight="600">6시간</text>
+  <text x="107.0" y="214" font-size="13" fill="#506559" text-anchor="middle" font-weight="400">16,870건</text>
+  <text x="179.0" y="194" font-size="14.5" fill="#243c2c" text-anchor="middle" font-weight="600">12시간</text>
+  <text x="179.0" y="214" font-size="13" fill="#506559" text-anchor="middle" font-weight="400">11,603건</text>
+  <text x="323.0" y="194" font-size="14.5" fill="#243c2c" text-anchor="middle" font-weight="600">24시간</text>
+  <text x="323.0" y="214" font-size="13" fill="#506559" text-anchor="middle" font-weight="400">7,057건</text>
+  <text x="179" y="243" font-size="14" fill="#243c2c" text-anchor="middle" font-weight="400">무응답 시간 / 그때까지 대기한 협상 수</text>
+</svg>
