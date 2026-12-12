@@ -19,7 +19,7 @@
   const exhibits = [
     ['budget','fashion-price-distribution.svg','추가 협상 후 할인 구매가의 분포','패션 협상 10,473건의 실측 히스토그램과 학습 자료로 정한 정규곡선'],
     ['wait','wait-by-hour.svg','1시간에서 24시간까지의 무응답','네 시점에서 실제 구매율과 베이즈 모형의 예측 비교'],
-    ['counter',null,'역제안에 따른 직접 수락률','전자제품의 세 역제안 구간에서 관측한 재제안 수락률'],
+    ['counter',null,'판매자가 재제안을 수락한 비율','전자제품의 세 역제안 구간에서 관측한 재제안 수락률'],
     ['cost','action-costs.svg','수락·재제안·이동의 기대비용','대체 매물 조건 두 가지에서 비교한 세 행동의 비용']
   ];
   const best = rows => rows.reduce((a,b) => a.yes/a.total >= b.yes/b.total ? a : b);
@@ -78,7 +78,8 @@
   function compareBody() {
     const rows = window.BUDGET_DATA[legacy.band][legacy.budget];
     const winner = best(rows);
-    return `<label for="legacy-band">패션 매물의 게시가</label><select id="legacy-band">${Object.entries(bands).map(([id,name])=>`<option value="${id}" ${id===legacy.band?'selected':''}>${name}</option>`).join('')}</select>
+    return `<p>포스터에서는 게시가 50달러 이상 200달러 미만인 패션 매물의 협상 74,667건을 비교했습니다. 각 구간의 모든 협상 중 예산 이하에서 성사된 비율을 보여줍니다.</p>
+      <label for="legacy-band">패션 매물의 게시가</label><select id="legacy-band">${Object.entries(bands).map(([id,name])=>`<option value="${id}" ${id===legacy.band?'selected':''}>${name}</option>`).join('')}</select>
       <label for="legacy-budget">예산 상한</label><select id="legacy-budget">${['50','70'].map(b=>`<option ${legacy.budget===b?'selected':''} value="${b}">게시가의 ${b}%</option>`).join('')}</select>
       <h3>첫 제안 구간별 예산 내 구매율</h3>
       ${rows.map(row => `<div class="compare-row"><span>${interval(row)}</span><span class="track" aria-hidden="true"><span class="bar ${row === winner ? 'winner' : ''}" style="width:${row.yes/row.total/0.35*100}%"></span></span><strong>${rate(row)}</strong></div>`).join('')}
@@ -88,10 +89,16 @@
       <p><a data-card="budget" href="#card/budget">RQ1의 분석 과정과 가격대별 결과 보기</a></p>`;
   }
 
-  const aboutBody = `<p>“첫 제안을 낮게 하면 정말 싸게 살 수 있을까?” 평균 구매가만 보면 거래에 실패한 사람은 빠집니다. 그래서 한 구매자가 협상을 시작한 순간부터 가격, 응답, 최종 구매를 함께 살펴봤습니다.</p>
-    <h3>분석의 세 장면</h3><ol><li><a href="#card/budget">첫 제안과 예산 내 구매율</a></li><li><a href="#card/wait">24시간 무응답과 베이즈 갱신</a></li><li><a href="#card/counter">역제안과 재제안의 수락률</a></li></ol>
-    <p><a href="#card/data">어떤 자료를 사용했는지</a>와 <a href="#card/method">같은 범주의 매물 편차를 어떻게 비교했는지</a>도 확인할 수 있습니다.</p>
-    <p class="detail-callout">확률과 랜덤변수 5조 · 김한성, 임성민, 정승훈</p>`;
+  const aboutBody = `<p>100달러짜리 물건에 70달러까지 쓸 수 있다면 처음에 얼마를 부르는 게 좋을까요? eBay의 일대일 협상 3,187,424건을 바탕으로 구매자가 판단을 내려야 하는 세 순간을 살펴봤습니다.</p>
+    <h3>포스터의 세 질문</h3>
+    <ol>
+      <li><a href="#card/budget">예산 안에 사려면 얼마를 먼저 제안할까?</a></li>
+      <li><a href="#card/wait">답이 없을 때 얼마나 기다리고 옮길까?</a></li>
+      <li><a href="#card/cost">역제안을 수락할까, 다시 제안할까, 다른 매물을 찾을까?</a></li>
+    </ol>
+    <h3>분석과 검증</h3>
+    <p><a href="#card/data">자료와 변수</a>, <a href="#card/method">매물 조건과 판매자 구분</a>, <a href="#validation">10만 회 모의실험과 평가 자료의 비교</a>를 확인할 수 있습니다.</p>
+    <p class="detail-callout">인하대학교 스마트모빌리티공학과<br>확률과 랜덤변수 5조 · 김한성, 임성민, 정승훈</p>`;
 
   function route() {
     const hash = location.hash.slice(1);
@@ -99,6 +106,7 @@
     let info = null;
     if (card) info = [card.rq+' · '+card.category, card.title, card.body + (card.id === 'budget' ? '<p><a href="#compare">패션 가격대와 예산을 바꿔 직접 비교하기</a></p>' : '')];
     if (hash === 'about') info = ['프로젝트 소개','중고거래 가격 협상 전략',aboutBody];
+    if (hash === 'validation') info = ['포스터 6번 · 몬테카를로 검증','모의실험 결과는 실제 거래와 얼마나 가까웠을까?',window.VALIDATION_BODY];
     if (hash === 'compare') info = ['RQ1 · 패션 매물','세 제안 구간 비교',compareBody()];
     if (!info) {
       if (dialog.open) {
@@ -132,7 +140,7 @@
   }
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href^="#card/"],a[href="#compare"]');
+    const link = event.target.closest('a[href^="#card/"],a[href="#compare"],a[href="#validation"]');
     if (link) {
       event.preventDefault();
       openPanel(link.getAttribute('href').slice(1));

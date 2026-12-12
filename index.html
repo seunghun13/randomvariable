@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#365848">
-  <meta name="description" content="eBay Best Offer 협상 318만 건에서 첫 제안, 무응답, 역제안을 살펴본 확률과 랜덤변수 5조의 프로젝트.">
-  <title>중고거래 협상 · 확률과 랜덤변수 5조</title>
+  <meta name="description" content="eBay 협상 3,187,424건에서 첫 제안과 무응답, 역제안을 분석했습니다. 예산에 맞는 제안 금액과 10만 회 모의실험 결과를 확인하세요.">
+  <title>중고거래 가격 협상 전략 · 확률과 랜덤변수 5조</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./workbench.css">
+  <link rel="stylesheet" href="./workbench.css?v=poster5">
   <script defer src="./budget-data.js"></script>
   <script defer src="./strategy-data.js"></script>
   <script defer src="./reaction-data.js"></script>
   <script defer src="./rq1-budget.js"></script>
   <script defer src="./reaction-budgets.js"></script>
   <script defer src="./figures.js"></script>
-  <script defer src="./content.js"></script>
-  <script defer src="./app.js"></script>
-  <script defer src="./workbench.js?v=direct-budget"></script>
+  <script defer src="./content.js?v=poster5"></script>
+  <script defer src="./app.js?v=poster5"></script>
+  <script defer src="./workbench.js?v=poster5"></script>
 </head>
 <body>
   <a class="skip" href="#browse">분석 결과로 바로가기</a>
@@ -28,8 +28,12 @@
   <main class="page">
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">확률과 랜덤변수 &nbsp; / &nbsp; 5조</p>
-      <h1 id="page-title">얼마를 제안하고,<br class="mobile-break"> 언제 다시 판단할까?</h1>
-      <p class="intro-copy">내 매물의 게시가를 넣고, eBay 협상 318만 건에서 찾은 첫 제안과 다음 행동을 비교해 보세요.</p>
+      <h1 id="page-title">100달러 물건을<br class="mobile-break"> 70달러 안에 살 수 있을까?</h1>
+      <p class="intro-copy">eBay 협상 318.7만 건에서 첫 제안, 답을 기다리는 시간, 역제안에 따른 구매 결과를 살펴봤습니다.</p>
+      <div class="study-links">
+        <a href="#compare">예산별 첫 제안 비교</a>
+        <a href="#validation">10만 회 모의실험 결과</a>
+      </div>
     </section>
     <div class="workspace">
       <aside class="query-panel" aria-labelledby="demo-title">
@@ -39,10 +43,10 @@
           <label class="field-label" for="category">상품 카테고리</label>
           <select id="category" name="category"><option value="fashion">패션</option><option value="electronics">전자제품</option><option value="hobby_sports">취미·스포츠</option><option value="books">도서</option></select>
           <label class="field-label price-label" for="listing">게시가격 · 미국 달러</label>
-          <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="listing" name="listing" min="20" max="500" step=".01" value="80" required aria-describedby="listing-help"></div>
+          <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="listing" name="listing" min="20" max="500" step=".01" value="100" required aria-describedby="listing-help"></div>
           <p id="listing-help" class="field-hint">분석 범위 $20–$500</p>
           <label class="field-label price-label" for="budget-input">내 구매 예산 · 미국 달러</label>
-          <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="budget-input" name="budget" min=".01" step=".01" placeholder="예: 53.00" required aria-describedby="budget-ratio"></div>
+          <div class="money-input"><span aria-hidden="true">$</span><input type="number" inputmode="decimal" id="budget-input" name="budget" min=".01" step=".01" value="70" required aria-describedby="budget-ratio"></div>
           <p class="field-hint" id="budget-ratio">이 물건에 쓸 수 있는 최대 금액을 입력하세요.</p>
           <button class="primary" type="submit">내 협상 전략 보기</button>
           <p id="strategy-note" class="panel-note" role="status"></p>

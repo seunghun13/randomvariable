@@ -75,6 +75,10 @@
 
   function renderOffer() {
     const {winner, rows, quote, listing, cap, band} = run;
+    const posterGroup = run.category === 'fashion' && (band.lo === 50 || band.lo === 100);
+    const posterLink = posterGroup
+      ? '<p class="sim-text">포스터는 두 가격대($50 이상 $200 미만)를 합쳤어요. <a class="study-link" href="#compare">포스터의 예산별 구매율 비교</a></p>'
+      : '';
     const top = Math.max(.1,Math.ceil(Math.max(...rows.map(r=>Math.max(r.predictedRate,r.yes/r.total)))*10)/10);
     const comparison = rows.map(row => {
       const badge = row === winner ? '추천 구간' : (lower(listing,row.offer) > cap ? '예산 초과' : (upper(listing,row.offer+10) > cap ? '일부만 예산 내' : ''));
@@ -85,12 +89,13 @@
     $('#recommendation').innerHTML = `<div class="quote-block">
         <div><p class="section-label">추천 첫 제안</p><strong class="quote-price">${money(quote)}</strong></div>
         <div class="quote-range"><b>게시가의 ${winner.offer}% 이상 ${winner.offer+10}% 미만</b><span>예산 내 제안 범위 ${money(lower(listing,winner.offer))}~${money(Math.min(cap,upper(listing,winner.offer+10)))}</span></div></div>
-      <p class="sim-text">예산 ${money(cap)}으로 제안할 수 있는 구간 중 예산 내 구매율 예측이 가장 높은 곳을 골랐어요. <strong>${money(quote)}</strong>는 그 구간에서 내 예산 비율 안에 들어온 과거 첫 제안들의 중앙값을 게시가에 적용한 금액이에요.</p>
+      <p class="sim-text">예산 안에서 제안할 수 있는 구간 중 예상 구매율이 가장 높은 구간을 골랐어요. 추천 금액은 그 구간에서 예산을 넘지 않은 첫 제안 비율의 중앙값을 게시가에 적용해 계산했어요.</p>
       ${cap >= listing ? `<p class="evidence-note">게시가 ${money(listing)}도 예산 안이에요. 아래는 가격을 더 낮추기 위해 협상하는 경우예요.</p>` : ''}
       ${winner.limited ? '<p class="evidence-note">이 도서 가격대는 기존 분석의 학습 표본 기준을 충족하지 못했어요. 아래 수치를 탐색 결과로 보세요.</p>' : ''}
       <details class="offer-evidence" open><summary>첫 제안 구간별 예산 내 구매율</summary>
         <div class="chart-key"><span><i></i>모형 예측</span><span><i></i>다른 판매자 실측</span></div>${comparison}
-        <p class="field-hint">게시가 $${band.lo} 이상 $${band.hi} ${band.includeHi?'이하':'미만'} · 추천 구간 전체 ${nfmt(winner.total)}건 중 ${nfmt(winner.yes)}건이 입력한 예산 비율 안에서 구매했어요. 각 막대의 분모는 해당 구간의 전체 협상이에요.</p></details>
+        <p class="field-hint">게시가 $${band.lo} 이상 $${band.hi} ${band.includeHi?'이하':'미만'} · 추천 구간 전체 ${nfmt(winner.total)}건 중 ${nfmt(winner.yes)}건이 입력한 예산 비율 안에서 구매했어요. 각 막대의 분모는 해당 구간의 전체 협상이에요.</p>
+        ${posterLink}</details>
       <div class="sent-offer"><label for="sent-price">실제로 보낸 첫 제안 · 달러</label><input id="sent-price" type="number" inputmode="decimal" step=".01" min="${lower(listing,30)/100}" max="${Math.min(upper(listing,60),run.cap)/100}" value="${(quote/100).toFixed(2)}" required><span class="field-hint">보낸 금액이 다르면 바꿔서 다음 행동을 확인하세요.</span></div>`;
     $('#sent-price').addEventListener('input', renderAdvice);
   }
